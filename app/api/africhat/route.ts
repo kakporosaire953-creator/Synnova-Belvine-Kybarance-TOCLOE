@@ -4,7 +4,6 @@ export async function POST(request: NextRequest) {
   try {
     const { message } = await request.json();
 
-    // Validation des inputs
     if (!message || typeof message !== 'string') {
       return NextResponse.json(
         { error: 'Message requis et doit être une chaîne de caractères' },
@@ -19,228 +18,171 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    console.log('Traitement intelligent du message...');
-    
-    // Système d'IA conversationnelle intelligent sans API externe
     let intelligentResponse = "";
     const lowerMessage = message.toLowerCase();
     
-    // Analyse contextuelle avancée
     if (lowerMessage.includes('bonjour') || lowerMessage.includes('salut') || lowerMessage.includes('hello') || lowerMessage.includes('bonsoir')) {
-      intelligentResponse = `Bonjour ! Ravi de vous rencontrer !
+      intelligentResponse = `Bonjour! Je suis l'assistant IA de Synnova Tocloe, animatrice professionnelle basée à Grand-Popo au Bénin.
 
-Je suis l'assistant IA de **Synnova Tocloe**, animatrice professionnelle béninoise basée à Grand-Popo.
+Je peux vous aider avec des informations sur les services d'animation d'événements, la communication digitale, les projets cinéma, l'entrepreneuriat social, et bien d'autres sujets concernant Synnova.
 
-**Je peux vous aider avec :**
-Ses services d'animation (mariages, festivals, corporate)
-Son expertise en communication digitale
-Ses projets cinéma et régie
-Son entrepreneuriat social (emballages biodégradables)
-Ses informations de contact
-Son expérience et ses réalisations
-
-**Nouveauté :** Je peux maintenant répondre à toutes vos questions, même au-delà du portfolio !
-
-Que souhaitez-vous savoir ?`;
+N'hésitez pas à me poser vos questions. Comment puis-je vous aider aujourd'hui?`;
 
     } else if (lowerMessage.includes('synnova') || lowerMessage.includes('service') || lowerMessage.includes('animation') || lowerMessage.includes('événement')) {
-      intelligentResponse = `**Synnova Tocloe** - Animatrice Professionnelle au Bénin
+      intelligentResponse = `Synnova Tocloe est une animatrice professionnelle béninoise avec plus de 5 années d'expérience.
 
-**Ses services principaux :**
-• **Animation d'événements** (mariages, festivals, corporate)
-• **Communication digitale** et community management  
-• **Cinéma et régie** (actrice, coordination artistique)
-• **Entrepreneuriat social** (emballages biodégradables)
+Ses services incluent:
+- Animation d'événements (mariages, festivals, événements corporate)
+- Communication digitale et stratégie de contenu
+- Cinéma et régie plateau
+- Entrepreneuriat social avec emballages biodégradables
 
-**Expérience impressionnante :**
-5+ années d'expérience professionnelle
-50+ événements animés avec succès
-Plus de 5000 personnes touchées
-Collaborations avec artistes béninois reconnus
+Elle intervient à Grand-Popo, Cotonou, et dans tout le Bénin. Elle maîtrise parfaitement la culture béninoise et les traditions locales.
 
-**Zones d'intervention :**
-Grand-Popo (base principale)
-Cotonou et environs
-Tout le Bénin
-Lomé, Togo (collaborations)
+Quel aspect de ses services vous intéresse particulièrement?`;
 
-**Contact :**
-WhatsApp : XXXXXXXXXX
-Email : synnovatocloe@gmail.com
+    } else if (lowerMessage.includes('contact') || lowerMessage.includes('téléphone') || lowerMessage.includes('joindre') || lowerMessage.includes('appeler') || lowerMessage.includes('email')) {
+      intelligentResponse = `Vous pouvez contacter Synnova Tocloe de plusieurs façons:
 
-Quel aspect de ses services vous intéresse le plus ?`;
+WhatsApp: XXXXXXXXXX (réponse très rapide)
+Email: synnovatocloe@gmail.com
+Instagram: @_synnova
+Facebook: @synnovalumiere
+TikTok: @_synnova
 
-    } else if (lowerMessage.includes('contact') || lowerMessage.includes('téléphone') || lowerMessage.includes('joindre') || lowerMessage.includes('appeler')) {
-      intelligentResponse = `**Contacter Synnova Tocloe :**
+Elle est généralement disponible en journée et répond rapidement aux demandes. Pour les demandes urgentes, WhatsApp est le meilleur moyen de la joindre.`;
 
-**Contact prioritaire :**
-**WhatsApp :** XXXXXXXXXX 
-   Recommandé - réponse très rapide !
+    } else if (lowerMessage.includes('tarif') || lowerMessage.includes('prix') || lowerMessage.includes('coût') || lowerMessage.includes('budget') || lowerMessage.includes('devis')) {
+      intelligentResponse = `Les tarifs de Synnova sont personnalisés selon plusieurs facteurs:
 
-**Email :** synnovatocloe@gmail.com
-   Pour demandes détaillées et devis
+- Type d'événement (mariage, festival, corporate, etc.)
+- Durée et complexité de l'animation
+- Localisation (Grand-Popo, Cotonou, autres régions)
+- Services additionnels demandés
+- Nombre de participants
 
-**Réseaux sociaux :**
-**Instagram :** @_synnova
-**Facebook :** @synnovalumiere  
-**TikTok :** @_synnova
+Pour obtenir un devis précis, contactez-la par WhatsApp ou email en décrivant votre événement. Elle vous proposera une offre adaptée à votre budget et vos besoins dans les 24 heures.`;
 
-**Localisation :** Grand-Popo, Bénin
+    } else if (lowerMessage.includes('expérience') || lowerMessage.includes('parcours') || lowerMessage.includes('formation') || lowerMessage.includes('cv') || lowerMessage.includes('background')) {
+      intelligentResponse = `Synnova Tocloe a un parcours riche et diversifié.
 
-**Meilleur moment pour la contacter :**
-Elle répond généralement très rapidement sur WhatsApp, surtout en journée ! 
+Formation: Professionnelle en Journalisme à l'UCAE (Union Culturelle et Artistique des Étudiants)
 
-**Langues :** Français, Fon, Yoruba, Anglais conversationnel
+Expérience professionnelle:
+- Coordinatrice UReport Grand-Popo (actuellement)
+- Ex-Chargée de Communication à la Mairie des Jeunes de Grand-Popo
+- Animatrice freelance depuis plus de 5 ans
+- Actrice et régisseuse plateau dans plusieurs productions
 
-N'hésitez pas à la contacter, elle est très accessible !`;
+Réalisations: Plus de 50 événements animés avec succès, plus de 5000 personnes touchées, collaborations avec des artistes béninois reconnus.
 
-    } else if (lowerMessage.includes('tarif') || lowerMessage.includes('prix') || lowerMessage.includes('coût') || lowerMessage.includes('budget')) {
-      intelligentResponse = `**Tarifs de Synnova Tocloe :**
-
-**Tarification personnalisée selon :**
-• Type d'événement (mariage, corporate, festival...)
-• Durée et complexité de l'animation
-• Localisation (Grand-Popo, Cotonou, autres villes)
-• Services additionnels demandés
-• Nombre de participants
-
-**Services disponibles :**
-Animation d'événements : *À préciser*
-Maîtrise de cérémonie : *À préciser*  
-Coordination technique : *À préciser*
-Création de contenu : *À préciser*
-Couverture réseaux sociaux : *À préciser*
-
-**Pourquoi "à préciser" ?**
-Synnova adapte ses tarifs à chaque projet pour vous offrir le meilleur rapport qualité-prix !
-
-**Pour un devis personnalisé :**
-WhatsApp : XXXXXXXXXX
-Email : synnovatocloe@gmail.com
-
-Elle vous fera une proposition adaptée à votre budget et vos besoins !`;
-
-    } else if (lowerMessage.includes('expérience') || lowerMessage.includes('parcours') || lowerMessage.includes('formation') || lowerMessage.includes('cv')) {
-      intelligentResponse = `**Parcours Professionnel de Synnova Tocloe :**
-
-**Formation :**
-• **Licence Professionnelle en Journalisme** (UCAE)
-• **Formations continues** en animation et communication digitale
-• **Ateliers spécialisés** en production audiovisuelle
-
-**Expérience Professionnelle :**
-**Coordinatrice UReport Grand-Popo** *(poste actuel)*
-   Coordination activités de sensibilisation
-   
-**Ex-Chargée de Communication** - Mairie des Jeunes Grand-Popo
-   Stratégies de communication et relations publiques
-   
-**Animatrice freelance** - 5+ années d'expérience
-   Expertise reconnue dans l'animation d'événements
-
-**Réalisations marquantes :**
-50+ événements animés avec succès
-Plus de 5000 personnes touchées
-Collaborations avec artistes béninois reconnus
-Couverture médiatique nationale
-100% de satisfaction client
-
-**Spécialités culturelles :**
-• Maîtrise des traditions béninoises (vodoun, danses locales)
-• Animation bilingue (français/langues locales)
-• Collaboration avec griots et musiciens traditionnels
-• Respect des protocoles culturels
-
-Une vraie professionnelle avec une solide expérience !`;
+Elle combine expertise professionnelle et passion pour créer des expériences mémorables.`;
 
     } else if (lowerMessage.includes('mariage') || lowerMessage.includes('wedding')) {
-      intelligentResponse = `**Synnova Tocloe - Spécialiste Animation Mariages**
+      intelligentResponse = `Synnova est spécialiste de l'animation de mariages au Bénin.
 
-**Expertise mariages :**
-• **Mariages traditionnels béninois** (spécialité)
-• **Mariages modernes** et mixtes
-• **Cérémonies religieuses** et civiles
-• **Réceptions** et festivités
+Elle propose:
+- Animation complète de la cérémonie
+- Maîtrise de cérémonie professionnelle
+- Intégration des danses et traditions béninoises
+- Coordination avec musiciens et griots
+- Couverture réseaux sociaux
+- Création de contenu personnalisé
 
-**Services pour votre mariage :**
-Animation complète de la cérémonie
-Maîtrise de cérémonie professionnelle
-Intégration des danses traditionnelles
-Coordination avec musiciens et griots
-Couverture réseaux sociaux
-Création de contenu personnalisé
+Elle a animé plus de 30 mariages avec succès, des cérémonies traditionnelles aux événements modernes. Elle maîtrise les protocoles culturels béninois et crée une atmosphère festive et respectueuse.
 
-**Pourquoi choisir Synnova ?**
-Maîtrise parfaite des traditions béninoises
-Respect des protocoles culturels
-Animation bilingue (français/langues locales)
-Plus de 30 mariages animés avec succès
-Expérience avec foules importantes
+Pour votre mariage de rêve, contactez-la pour discuter de vos souhaits.`;
 
-**Pour votre mariage de rêve :**
-WhatsApp : XXXXXXXXXX
-synnovatocloe@gmail.com
+    } else if (lowerMessage.includes('culture') || lowerMessage.includes('tradition') || lowerMessage.includes('béninoise') || lowerMessage.includes('vodoun')) {
+      intelligentResponse = `Synnova maîtrise parfaitement la culture béninoise, ce qui est une de ses plus grandes forces.
 
-Elle transformera votre mariage en moment inoubliable !`;
+Elle connaît:
+- Les traditions vodoun et les danses locales (Adjogan, Sakpata, Tchinkounmé)
+- L'animation bilingue en français et langues locales (Fon, Yoruba)
+- La collaboration avec griots et musiciens traditionnels
+- Les protocoles culturels béninois
+- L'intégration harmonieuse des traditions dans les événements modernes
+
+Cette expertise culturelle unique fait d'elle la référence pour les événements authentiquement béninois. Elle respecte les traditions tout en créant une ambiance moderne et engageante.`;
+
+    } else if (lowerMessage.includes('communication') || lowerMessage.includes('digital') || lowerMessage.includes('réseaux') || lowerMessage.includes('contenu')) {
+      intelligentResponse = `Synnova offre des services complets en communication digitale:
+
+Services proposés:
+- Stratégie de communication adaptée à votre audience
+- Création de contenu pour réseaux sociaux
+- Community management et engagement
+- Relations presse et médias
+- Conseil en personal branding
+- Couverture d'événements en direct
+
+Elle combine créativité et expertise pour développer votre présence digitale. Elle comprend les enjeux de la jeunesse béninoise et sait créer du contenu qui résonne avec votre audience.
+
+Vous avez un projet de communication? Contactez-la pour en discuter.`;
+
+    } else if (lowerMessage.includes('cinéma') || lowerMessage.includes('film') || lowerMessage.includes('actrice') || lowerMessage.includes('régie')) {
+      intelligentResponse = `Synnova est également actrice et régisseuse plateau dans le cinéma béninois.
+
+Son expérience inclut:
+- Jeu d'actrice dans plusieurs productions locales
+- Régie plateau et coordination artistique
+- Direction d'acteurs
+- Production audiovisuelle
+
+Elle a participé à des productions reconnues et continue à explorer le 7ème art. Le cinéma est pour elle un moyen puissant de raconter des histoires et de toucher les cœurs.
+
+Si vous avez un projet cinéma, elle serait intéressée d'en discuter.`;
+
+    } else if (lowerMessage.includes('entrepreneuriat') || lowerMessage.includes('emballage') || lowerMessage.includes('biodégradable') || lowerMessage.includes('écologie') || lowerMessage.includes('environnement')) {
+      intelligentResponse = `Synnova est aussi entrepreneuse sociale engagée pour l'environnement.
+
+Son projet:
+- Création et confection d'emballages biodégradables
+- Solutions éco-responsables pour les événements
+- Contribution à un Bénin plus vert
+- Innovation dans l'entrepreneuriat social
+
+Elle allie passion pour l'environnement et innovation entrepreneuriale. Son objectif est de proposer des alternatives durables aux emballages traditionnels.
+
+Si vous êtes intéressé par ses emballages éco-responsables, contactez-la pour plus d'informations.`;
 
     } else if (lowerMessage.includes('merci') || lowerMessage.includes('thank')) {
-      intelligentResponse = `De rien, c'est un plaisir de vous aider !
+      intelligentResponse = `De rien! C'est un plaisir de vous aider.
 
-**Synnova Tocloe** sera ravie de collaborer avec vous pour vos projets d'animation et de communication.
+Si vous avez d'autres questions sur Synnova Tocloe ou ses services, n'hésitez pas à me les poser. Vous pouvez aussi la contacter directement:
 
-**N'hésitez pas à la contacter :**
-WhatsApp : XXXXXXXXXX
-synnovatocloe@gmail.com
+WhatsApp: XXXXXXXXXX
+Email: synnovatocloe@gmail.com
 
-**Suivez-la aussi sur :**
-Instagram : @_synnova
-Facebook : @synnovalumiere
+Bonne journée!`;
 
-Y a-t-il autre chose que vous aimeriez savoir ?`;
+    } else if (lowerMessage.includes('au revoir') || lowerMessage.includes('bye') || lowerMessage.includes('à bientôt') || lowerMessage.includes('goodbye')) {
+      intelligentResponse = `Au revoir et à très bientôt!
 
-    } else if (lowerMessage.includes('au revoir') || lowerMessage.includes('bye') || lowerMessage.includes('à bientôt')) {
-      intelligentResponse = `Au revoir et à très bientôt !
+Merci d'avoir découvert Synnova Tocloe. Pour vos futurs projets d'événements, de communication ou de collaboration, n'hésitez pas à la contacter:
 
-Merci d'avoir découvert le portfolio de **Synnova Tocloe** !
+WhatsApp: XXXXXXXXXX
+Email: synnovatocloe@gmail.com
+Instagram: @_synnova
 
-**Pour vos futurs projets :**
-WhatsApp : XXXXXXXXXX
-synnovatocloe@gmail.com
-
-**Restez connectés :**
-Instagram : @_synnova
-
-Passez une excellente journée !`;
+Passez une excellente journée!`;
 
     } else {
-      // Réponse générale intelligente
-      intelligentResponse = `Merci pour votre question !
+      intelligentResponse = `Merci pour votre question!
 
-Je suis l'assistant IA de **Synnova Tocloe**, animatrice professionnelle au Bénin.
+Je suis l'assistant IA de Synnova Tocloe, animatrice professionnelle béninoise avec plus de 5 années d'expérience.
 
-**À propos de Synnova :**
-Animatrice d'événements (5+ années d'expérience)
-Experte en communication digitale
-Actrice et régisseuse
-Entrepreneuse sociale
-Basée à Grand-Popo, Bénin
+Je peux vous aider avec des informations sur:
+- Ses services d'animation d'événements
+- La communication digitale
+- Ses projets cinéma
+- L'entrepreneuriat social
+- Comment la contacter
+- Ses tarifs et disponibilités
 
-**Je peux répondre à vos questions sur :**
-• Ses services et tarifs
-• Son expérience et formations  
-• Ses projets et réalisations
-• Comment la contacter
-• Ses spécialités culturelles béninoises
-• Et bien plus encore !
-
-**Contact direct :**
-WhatsApp : XXXXXXXXXX
-synnovatocloe@gmail.com
-
-Que souhaitez-vous savoir exactement ?`;
+Quelle information recherchez-vous exactement? N'hésitez pas à poser votre question de manière plus spécifique.`;
     }
 
-    // Simulation d'un délai de traitement IA
     await new Promise(resolve => setTimeout(resolve, 800));
 
     return NextResponse.json({
@@ -252,18 +194,15 @@ Que souhaitez-vous savoir exactement ?`;
   } catch (error: any) {
     console.error('Erreur API Chat:', error);
 
-    // Réponse de fallback en cas d'erreur
-    const fallbackResponse = `Je rencontre un petit problème technique, mais je peux quand même vous aider !
+    const fallbackResponse = `Je rencontre un petit problème technique, mais je peux quand même vous aider!
 
-**Synnova Tocloe** - Animatrice Professionnelle au Bénin
-Animation d'événements • Communication digitale • Cinéma • Entrepreneuriat social
+Synnova Tocloe est une animatrice professionnelle au Bénin avec plus de 5 années d'expérience en animation d'événements, communication digitale, cinéma et entrepreneuriat social.
 
-**Contact direct :**
-WhatsApp : XXXXXXXXXX
-Email : synnovatocloe@gmail.com
-Grand-Popo, Bénin
+Contactez-la directement:
+WhatsApp: XXXXXXXXXX
+Email: synnovatocloe@gmail.com
 
-Que souhaitez-vous savoir sur ses services ?`;
+Comment puis-je vous aider?`;
 
     return NextResponse.json({
       response: fallbackResponse,
@@ -274,7 +213,6 @@ Que souhaitez-vous savoir sur ses services ?`;
   }
 }
 
-// Gestion des autres méthodes HTTP
 export async function GET() {
   return NextResponse.json(
     { message: 'API Chat Synnova - Utilisez POST pour envoyer des messages' },
