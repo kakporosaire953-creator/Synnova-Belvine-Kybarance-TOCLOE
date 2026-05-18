@@ -5,180 +5,207 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { 
   MessageCircle, 
   X, 
-  Bot, 
+  Send,
   Sparkles,
-  ExternalLink,
-  Zap
+  ExternalLink
 } from 'lucide-react';
 import Link from 'next/link';
 
-export function AfriChatBot() {
-  const [isPreviewOpen, setIsPreviewOpen] = useState(false);
+interface Message {
+  id: string;
+  text: string;
+  isBot: boolean;
+  timestamp: Date;
+}
 
-  const togglePreview = () => {
-    setIsPreviewOpen(!isPreviewOpen);
+export function AfriChatBot() {
+  const [isOpen, setIsOpen] = useState(false);
+  const [messages, setMessages] = useState<Message[]>([
+    {
+      id: '1',
+      text: "Bonjour! Je suis l'assistant IA de Synnova Tocloe. Comment puis-je vous aider?",
+      isBot: true,
+      timestamp: new Date(),
+    }
+  ]);
+  const [inputValue, setInputValue] = useState('');
+  const [isLoading, setIsLoading] = useState(false);
+
+  const sendMessage = async () => {
+    if (!inputValue.trim() || isLoading) return;
+
+    const userMessage: Message = {
+      id: Date.now().toString(),
+      text: inputValue,
+      isBot: false,
+      timestamp: new Date(),
+    };
+
+    setMessages(prev => [...prev, userMessage]);
+    setInputValue('');
+    setIsLoading(true);
+
+    try {
+      const response = await fetch('/api/africhat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message: inputValue }),
+      });
+
+      const data = await response.json();
+
+      const botMessage: Message = {
+        id: (Date.now() + 1).toString(),
+        text: data.response,
+        isBot: true,
+        timestamp: new Date(),
+      };
+
+      setMessages(prev => [...prev, botMessage]);
+    } catch (error) {
+      console.error('Erreur:', error);
+      const errorMessage: Message = {
+        id: (Date.now() + 2).toString(),
+        text: "Désolé, je rencontre un problème technique. Contactez Synnova directement: WhatsApp XXXXXXXXXX ou synnovatocloe@gmail.com",
+        isBot: true,
+        timestamp: new Date(),
+      };
+      setMessages(prev => [...prev, errorMessage]);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const handleKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      sendMessage();
+    }
   };
 
   return (
     <>
-      {/* Bouton flottant premium */}
-      <motion.div
-        className="fixed bottom-6 right-6 z-50"
-        initial={{ scale: 0, rotate: -180 }}
-        animate={{ scale: 1, rotate: 0 }}
-        transition={{ delay: 1, type: "spring", stiffness: 200 }}
+      {/* Floating Button */}
+      <motion.button
+        onClick={() => setIsOpen(!isOpen)}
+        className="fixed bottom-6 right-6 z-40 w-16 h-16 bg-gradient-to-r from-rose to-indigo rounded-full shadow-2xl flex items-center justify-center group hover:scale-110 transition-transform"
+        whileHover={{ scale: 1.1 }}
+        whileTap={{ scale: 0.95 }}
       >
-        <motion.button
-          onClick={togglePreview}
-          className="relative w-16 h-16 bg-gradient-to-r from-rose via-rose-dark to-indigo rounded-full shadow-2xl flex items-center justify-center group overflow-hidden"
-          whileHover={{ scale: 1.1 }}
-          whileTap={{ scale: 0.95 }}
-        >
-          {/* Effet de brillance */}
-          <motion.div
-            className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent"
-            animate={{ x: [-100, 100] }}
-            transition={{ duration: 2, repeat: Infinity, repeatDelay: 3 }}
-          />
-          
-          {isPreviewOpen ? (
-            <X className="w-7 h-7 text-white z-10" />
+        <AnimatePresence mode="wait">
+          {isOpen ? (
+            <motion.div
+              key="close"
+              initial={{ rotate: -90, opacity: 0 }}
+              animate={{ rotate: 0, opacity: 1 }}
+              exit={{ rotate: 90, opacity: 0 }}
+            >
+              <X className="w-7 h-7 text-white" />
+            </motion.div>
           ) : (
-            <>
-              <MessageCircle className="w-7 h-7 text-white z-10" />
-              {/* Badge IA animé */}
+            <motion.div
+              key="open"
+              initial={{ rotate: 90, opacity: 0 }}
+              animate={{ rotate: 0, opacity: 1 }}
+              exit={{ rotate: -90, opacity: 0 }}
+              className="relative"
+            >
+              <MessageCircle className="w-7 h-7 text-white" />
               <motion.div
-                className="absolute -top-2 -right-2 w-6 h-6 bg-gradient-to-r from-gold to-yellow-400 rounded-full flex items-center justify-center shadow-lg"
-                animate={{ 
-                  scale: [1, 1.2, 1],
-                  rotate: [0, 10, -10, 0]
-                }}
-                transition={{ 
-                  duration: 2, 
-                  repeat: Infinity,
-                  repeatDelay: 1
-                }}
+                className="absolute -top-2 -right-2 w-5 h-5 bg-gold rounded-full flex items-center justify-center"
+                animate={{ scale: [1, 1.2, 1] }}
+                transition={{ duration: 2, repeat: Infinity }}
               >
                 <Sparkles className="w-3 h-3 text-indigo" />
               </motion.div>
-            </>
+            </motion.div>
           )}
-          
-          {/* Cercles d'onde */}
-          {!isPreviewOpen && (
-            <>
-              <motion.div
-                className="absolute inset-0 rounded-full border-2 border-rose/30"
-                animate={{ scale: [1, 1.5], opacity: [0.7, 0] }}
-                transition={{ duration: 2, repeat: Infinity }}
-              />
-              <motion.div
-                className="absolute inset-0 rounded-full border-2 border-indigo/30"
-                animate={{ scale: [1, 1.8], opacity: [0.5, 0] }}
-                transition={{ duration: 2, repeat: Infinity, delay: 0.5 }}
-              />
-            </>
-          )}
-        </motion.button>
-      </motion.div>
+        </AnimatePresence>
+      </motion.button>
 
-      {/* Aperçu du chat */}
+      {/* Chat Window */}
       <AnimatePresence>
-        {isPreviewOpen && (
+        {isOpen && (
           <motion.div
             initial={{ opacity: 0, scale: 0.8, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.8, y: 20 }}
-            className="fixed bottom-28 right-6 z-40 w-80 bg-white dark:bg-gray-900 rounded-3xl shadow-2xl border border-gray-200 dark:border-gray-700 overflow-hidden"
+            className="fixed bottom-28 right-6 z-40 w-96 max-h-[600px] bg-white dark:bg-gray-900 rounded-2xl shadow-2xl border border-gray-200 dark:border-gray-700 flex flex-col overflow-hidden"
           >
-            {/* Header premium */}
-            <div className="relative bg-gradient-to-r from-rose via-rose-dark to-indigo p-6 text-white">
-              {/* Effet de particules */}
-              <div className="absolute inset-0 overflow-hidden">
-                {[...Array(20)].map((_, i) => (
-                  <motion.div
-                    key={i}
-                    className="absolute w-1 h-1 bg-white/30 rounded-full"
-                    style={{
-                      left: `${Math.random() * 100}%`,
-                      top: `${Math.random() * 100}%`,
-                    }}
-                    animate={{
-                      y: [-10, -30, -10],
-                      opacity: [0, 1, 0],
-                    }}
-                    transition={{
-                      duration: 3,
-                      repeat: Infinity,
-                      delay: Math.random() * 2,
-                    }}
-                  />
-                ))}
-              </div>
-              
-              <div className="relative z-10 flex items-center gap-4">
-                <div className="relative">
-                  <div className="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center backdrop-blur-sm">
-                    <Bot className="w-6 h-6" />
-                  </div>
-                  <div className="absolute -bottom-1 -right-1 w-4 h-4 bg-green-400 rounded-full border-2 border-white animate-pulse"></div>
+            {/* Header */}
+            <div className="bg-gradient-to-r from-rose to-indigo p-6 text-white">
+              <div className="flex items-center gap-3 mb-2">
+                <div className="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center">
+                  <MessageCircle className="w-5 h-5" />
                 </div>
                 <div>
                   <h3 className="font-bold text-lg">Assistant Synnova</h3>
-                  <p className="text-white/80 text-sm flex items-center gap-1">
-                    <Zap className="w-3 h-3" />
-                    IA Avancée • Toujours disponible
-                  </p>
+                  <p className="text-white/80 text-xs">En ligne</p>
                 </div>
               </div>
             </div>
 
-            {/* Contenu de l'aperçu */}
-            <div className="p-6 space-y-4">
-              <div className="space-y-3">
-                <div className="flex items-start gap-3">
-                  <div className="w-8 h-8 bg-gradient-to-r from-rose to-indigo rounded-full flex items-center justify-center flex-shrink-0">
-                    <Bot className="w-4 h-4 text-white" />
-                  </div>
-                  <div className="bg-gray-100 dark:bg-gray-800 rounded-2xl rounded-tl-md p-3 text-sm">
-                    Salut ! Je suis l'assistant IA de Synnova.
-                    <br /><br />
-                    <strong>Nouveau :</strong> Je peux maintenant répondre à TOUTES vos questions !
-                  </div>
-                </div>
-              </div>
-
-              {/* Fonctionnalités */}
-              <div className="grid grid-cols-2 gap-2 text-xs">
-                <div className="bg-rose/10 text-rose p-2 rounded-lg text-center">
-                  Portfolio
-                </div>
-                <div className="bg-indigo/10 text-indigo p-2 rounded-lg text-center">
-                  Questions générales
-                </div>
-                <div className="bg-gold/10 text-gold p-2 rounded-lg text-center">
-                  Discussion libre
-                </div>
-                <div className="bg-green-500/10 text-green-600 p-2 rounded-lg text-center">
-                  Conseils
-                </div>
-              </div>
-
-              {/* Bouton d'action principal */}
-              <Link href="/chat">
-                <motion.button
-                  className="w-full bg-gradient-to-r from-rose to-indigo text-white py-3 px-4 rounded-2xl font-semibold text-sm flex items-center justify-center gap-2 shadow-lg"
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
+            {/* Messages */}
+            <div className="flex-1 overflow-y-auto p-4 space-y-4 bg-gray-50 dark:bg-gray-800">
+              {messages.map((msg) => (
+                <motion.div
+                  key={msg.id}
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  className={`flex ${msg.isBot ? 'justify-start' : 'justify-end'}`}
                 >
-                  <MessageCircle className="w-4 h-4" />
-                  Ouvrir le Chat Complet
-                  <ExternalLink className="w-4 h-4" />
-                </motion.button>
-              </Link>
+                  <div
+                    className={`max-w-xs px-4 py-3 rounded-2xl text-sm leading-relaxed ${
+                      msg.isBot
+                        ? 'bg-white dark:bg-gray-700 text-gray-900 dark:text-white rounded-tl-none shadow-sm'
+                        : 'bg-gradient-to-r from-rose to-indigo text-white rounded-tr-none shadow-md'
+                    }`}
+                  >
+                    {msg.text}
+                  </div>
+                </motion.div>
+              ))}
+              {isLoading && (
+                <motion.div
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  className="flex justify-start"
+                >
+                  <div className="bg-white dark:bg-gray-700 px-4 py-3 rounded-2xl rounded-tl-none">
+                    <div className="flex gap-2">
+                      <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" />
+                      <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: '0.1s' }} />
+                      <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: '0.2s' }} />
+                    </div>
+                  </div>
+                </motion.div>
+              )}
+            </div>
 
-              <p className="text-xs text-gray-500 text-center">
-                Powered by AfriChat • IA Conversationnelle
+            {/* Input */}
+            <div className="border-t border-gray-200 dark:border-gray-700 p-4 bg-white dark:bg-gray-900">
+              <div className="flex gap-2">
+                <input
+                  type="text"
+                  value={inputValue}
+                  onChange={(e) => setInputValue(e.target.value)}
+                  onKeyDown={handleKeyDown}
+                  disabled={isLoading}
+                  placeholder="Votre message..."
+                  className="flex-1 px-4 py-2 bg-gray-100 dark:bg-gray-800 border border-gray-300 dark:border-gray-600 rounded-full text-sm focus:outline-none focus:ring-2 focus:ring-rose/50 disabled:opacity-50"
+                />
+                <motion.button
+                  onClick={sendMessage}
+                  disabled={!inputValue.trim() || isLoading}
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                  className="w-10 h-10 bg-gradient-to-r from-rose to-indigo text-white rounded-full flex items-center justify-center disabled:opacity-50 hover:shadow-lg transition-shadow"
+                >
+                  <Send className="w-4 h-4" />
+                </motion.button>
+              </div>
+              <p className="text-xs text-gray-500 dark:text-gray-400 mt-2 text-center">
+                Powered by Synnova AI
               </p>
             </div>
           </motion.div>
