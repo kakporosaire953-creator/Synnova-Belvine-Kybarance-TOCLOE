@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
   MessageCircle, 
@@ -20,6 +20,7 @@ interface Message {
 
 export function AfriChatBot() {
   const [isOpen, setIsOpen] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
   const [messages, setMessages] = useState<Message[]>([
     {
       id: '1',
@@ -30,6 +31,15 @@ export function AfriChatBot() {
   ]);
   const [inputValue, setInputValue] = useState('');
   const [isLoading, setIsLoading] = useState(false);
+
+  useEffect(() => {
+    const checkMobile = () => {
+      setIsMobile(window.innerWidth < 768);
+    };
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+    return () => window.removeEventListener('resize', checkMobile);
+  }, []);
 
   const sendMessage = async () => {
     if (!inputValue.trim() || isLoading) return;
@@ -87,13 +97,19 @@ export function AfriChatBot() {
     <>
       {/* Floating Button */}
       <motion.button
-        onClick={() => setIsOpen(!isOpen)}
+        onClick={() => {
+          if (isMobile) {
+            window.location.href = '/chat';
+          } else {
+            setIsOpen(!isOpen);
+          }
+        }}
         className="fixed bottom-6 right-6 z-40 w-16 h-16 bg-gradient-to-r from-rose to-indigo rounded-full shadow-2xl flex items-center justify-center group hover:scale-110 transition-transform"
         whileHover={{ scale: 1.1 }}
         whileTap={{ scale: 0.95 }}
       >
         <AnimatePresence mode="wait">
-          {isOpen ? (
+          {isOpen && !isMobile ? (
             <motion.div
               key="close"
               initial={{ rotate: -90, opacity: 0 }}
@@ -123,9 +139,9 @@ export function AfriChatBot() {
         </AnimatePresence>
       </motion.button>
 
-      {/* Chat Window */}
+      {/* Chat Window - Desktop Only */}
       <AnimatePresence>
-        {isOpen && (
+        {isOpen && !isMobile && (
           <motion.div
             initial={{ opacity: 0, scale: 0.8, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
